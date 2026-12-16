@@ -1,11 +1,40 @@
 
+import Link from "next/link";
+
 const providers = [
-  { name: "OpenAI", model: "GPT models", symbol: "◎" },
-  { name: "Anthropic", model: "Claude models", symbol: "✳" },
-  { name: "Google Gemini", model: "Gemini models", symbol: "✦" },
-  { name: "Mistral", model: "Mistral models", symbol: "🌬" },
-  { name: "DeepSeek", model: "DeepSeek models", symbol: "◈" },
-  { name: "Open-weight", model: "Hosted open models", symbol: "⬡" },
+  "OpenAI",
+  "Anthropic",
+  "Google Gemini",
+  "Mistral",
+  "DeepSeek",
+  "Llama / Open-weight",
+];
+
+const features = [
+  {
+    number: "01",
+    title: "Model optimization",
+    description:
+      "Find lower-cost models that may meet your workload's quality requirements instead of using expensive models for every task.",
+  },
+  {
+    number: "02",
+    title: "Prompt caching",
+    description:
+      "Identify repeated prompt prefixes that could benefit from provider-supported prompt caching.",
+  },
+  {
+    number: "03",
+    title: "Batch processing",
+    description:
+      "Estimate potential savings by moving eligible non-urgent requests to discounted batch processing.",
+  },
+  {
+    number: "04",
+    title: "Intelligent routing",
+    description:
+      "Explore how routing different requests to suitable models can reduce unnecessary API expenditure.",
+  },
 ];
 
 const steps = [
@@ -13,321 +42,438 @@ const steps = [
     number: "01",
     title: "Describe your workload",
     description:
-      "Add your AI providers, models, monthly requests, token usage and quality requirements.",
+      "Enter your AI provider, model, monthly requests, token usage and task requirements.",
   },
   {
     number: "02",
     title: "Analyze your spending",
     description:
-      "Calculate your current estimated API costs using published model pricing.",
+      "Our cost engine evaluates your workload using model pricing and optimization assumptions.",
   },
   {
     number: "03",
-    title: "Discover opportunities",
+    title: "Explore recommendations",
     description:
-      "Compare model alternatives and explore caching, batching and routing strategies.",
+      "Compare your current estimated spending with potential optimized costs and savings.",
   },
   {
     number: "04",
-    title: "See your savings",
+    title: "Save and share",
     description:
-      "Review your optimized cost estimate and save or share your report.",
-  },
-];
-
-const features = [
-  {
-    icon: "⇄",
-    title: "Smarter model selection",
-    description:
-      "Find less expensive models that match the quality your workload requires.",
-  },
-  {
-    icon: "◉",
-    title: "Prompt caching",
-    description:
-      "Estimate potential savings when repeated prompt prefixes can be cached.",
-  },
-  {
-    icon: "▦",
-    title: "Batch processing",
-    description:
-      "Identify requests that can wait and may qualify for lower batch pricing.",
-  },
-  {
-    icon: "⌘",
-    title: "Intelligent routing",
-    description:
-      "Explore splitting requests across models based on task complexity and cost.",
+      "Save your report and share a public results link when the report feature is available.",
   },
 ];
 
 const faqs = [
   {
-    question: "Is the LLM Cost Optimizer free?",
+    question: "What is an LLM Cost Optimizer?",
     answer:
-      "Yes. The application is designed as a free tool to help users estimate LLM API costs and identify optimization opportunities.",
+      "It is a tool designed to help businesses understand their LLM API expenditure and identify potential ways to reduce costs without unnecessarily sacrificing output quality.",
   },
   {
     question: "Which AI providers are supported?",
     answer:
-      "The planned provider coverage includes OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek and a hosted open-weight model provider.",
+      "The planned model catalogue covers OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek and hosted open-weight models.",
   },
   {
-    question: "How accurate are the estimates?",
+    question: "How are savings estimated?",
     answer:
-      "Estimates use published provider prices and the workload information you provide. Actual costs can vary with usage, pricing changes and implementation details.",
+      "Estimates are based on token usage, published provider pricing and applicable optimization assumptions. Actual savings depend on your workload, model quality requirements and implementation.",
   },
   {
-    question: "Will cheaper models affect quality?",
+    question: "Will optimization affect response quality?",
     answer:
-      "Different models perform differently. Recommendations will consider task type and quality requirements, but alternatives should be validated before production use.",
+      "Recommendations consider your selected quality requirement. However, model suitability should be validated against your own tasks and evaluation criteria.",
   },
   {
-    question: "Is my data stored?",
+    question: "Is my workload information stored?",
     answer:
-      "You can view estimates before providing an email. If you choose to save a report, relevant report information and your contact details may be stored. Public reports will exclude private contact information.",
+      "The current workload form stores entries in your browser's local storage. Server-side report storage and email features are planned for a later implementation stage.",
   },
 ];
 
 export default function Home() {
   return (
-    <main>
-      <nav className="navbar">
-        <a className="brand" href="#">
-          <span className="brand-mark">L</span>
-          <span>llm<span className="brand-light">optimizer</span></span>
-        </a>
+    <main className="min-h-screen overflow-hidden bg-slate-950 text-white">
 
-        <div className="nav-links">
-          <a href="#how-it-works">How it works</a>
-          <a href="#features">Features</a>
-          <a href="#providers">Providers</a>
-          <a href="#faq">FAQ</a>
+      {/* Navigation */}
+      <nav className="border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold">
+              M
+            </div>
+
+            <span className="text-lg font-bold tracking-tight">
+              LLM Cost Optimizer
+            </span>
+          </Link>
+
+          <div className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+            <a href="#features" className="hover:text-white">
+              Features
+            </a>
+            <a href="#how-it-works" className="hover:text-white">
+              How it works
+            </a>
+            <a href="#faq" className="hover:text-white">
+              FAQ
+            </a>
+          </div>
+
+          <Link
+            href="/optimizer"
+            className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold transition hover:bg-blue-500"
+          >
+            Analyze workload
+          </Link>
+
         </div>
-
-        <a className="nav-cta" href="#get-started">
-          Get started <span>↗</span>
-        </a>
       </nav>
 
-      <section className="hero">
-        <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
+      {/* Hero section */}
+      <section className="relative px-6 py-24 sm:py-32">
+        <div className="pointer-events-none absolute left-1/2 top-10 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/10 blur-3xl" />
 
-        <div className="hero-content">
-          <div className="eyebrow">
-            <span className="status-dot" />
-            INTELLIGENT LLM COST OPTIMIZATION
-          </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
 
-          <h1>
-            Stop overpaying
-            <br />
-            for <span className="gradient-text">AI.</span>
-          </h1>
-
-          <p className="hero-description">
-            Your AI shouldn&apos;t cost more than it needs to.
-            Understand your LLM spending, discover smarter alternatives,
-            and find opportunities to save.
-          </p>
-
-          <div className="hero-actions">
-            <a className="primary-button" href="#get-started">
-              Optimize my costs <span>→</span>
-            </a>
-            <a className="secondary-button" href="#how-it-works">
-              See how it works
-            </a>
-          </div>
-
-          <div className="hero-note">
-            <span>✓</span> Free to use
-            <span>✓</span> No account required
-            <span>✓</span> Transparent estimates
-          </div>
-        </div>
-
-        <div className="dashboard-preview">
-          <div className="preview-topbar">
-            <div className="preview-dots">
-              <i />
-              <i />
-              <i />
-            </div>
-            <span>YOUR COST OVERVIEW</span>
-            <span className="preview-live">PREVIEW</span>
-          </div>
-
-          <div className="preview-body">
-            <div className="preview-heading">
-              <div>
-                <p className="preview-label">MONTHLY SPENDING</p>
-                <h2>See the bigger picture.</h2>
-              </div>
-              <span className="preview-icon">✦</span>
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
+              <span className="h-2 w-2 rounded-full bg-blue-400" />
+              Smarter AI spending starts here
             </div>
 
-            <div className="cost-cards">
-              <div className="cost-card">
-                <p>Current estimate</p>
-                <strong>$2,400</strong>
-                <span>Illustrative monthly cost</span>
-              </div>
-              <div className="cost-card optimized">
-                <p>Optimized estimate</p>
-                <strong>$1,350</strong>
-                <span>Illustrative monthly cost</span>
-              </div>
+            <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+              Make every AI token
+              <span className="text-blue-400"> count.</span>
+            </h1>
+
+            <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">
+              Understand your LLM API spending, discover cost-saving
+              opportunities and find more efficient ways to run your
+              AI workloads without compromising the quality you need.
+            </p>
+
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+
+              <Link
+                href="/optimizer"
+                className="rounded-xl bg-blue-600 px-7 py-4 text-center font-semibold transition hover:bg-blue-500"
+              >
+                Optimize your AI costs →
+              </Link>
+
+              <a
+                href="#how-it-works"
+                className="rounded-xl border border-slate-700 px-7 py-4 text-center font-semibold text-slate-200 transition hover:bg-slate-900"
+              >
+                See how it works
+              </a>
+
             </div>
 
-            <div className="savings-panel">
-              <div>
-                <span className="savings-label">Potential monthly difference</span>
-                <strong>$1,050</strong>
-              </div>
-              <span className="savings-percent">43.75%</span>
-            </div>
-
-            <div className="preview-chart">
-              <div className="chart-heading">
-                <span>Cost comparison</span>
-                <span>Illustrative data</span>
-              </div>
-              <div className="chart-row">
-                <span>Current</span>
-                <div className="chart-track">
-                  <div className="chart-fill current-fill" />
-                </div>
-                <strong>$2,400</strong>
-              </div>
-              <div className="chart-row">
-                <span>Optimized</span>
-                <div className="chart-track">
-                  <div className="chart-fill optimized-fill" />
-                </div>
-                <strong>$1,350</strong>
-              </div>
-            </div>
-            <p className="preview-disclaimer">
-              Design preview only. These are not calculated results.
+            <p className="mt-5 text-sm text-slate-500">
+              No account required to explore the workload form.
             </p>
           </div>
-        </div>
-      </section>
 
-      <section className="provider-section" id="providers">
-        <p>COMPARE MODELS ACROSS LEADING AI PROVIDERS</p>
-        <div className="provider-grid">
-          {providers.map((provider) => (
-            <div className="provider-item" key={provider.name}>
-              <span className="provider-symbol">{provider.symbol}</span>
+          {/* Dashboard preview */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-2xl shadow-blue-950/20 sm:p-7">
+
+            <div className="flex items-center justify-between border-b border-slate-800 pb-5">
               <div>
-                <strong>{provider.name}</strong>
-                <small>{provider.model}</small>
+                <p className="text-sm text-slate-400">
+                  Cost overview
+                </p>
+                <h2 className="mt-1 text-lg font-semibold">
+                  AI spending dashboard
+                </h2>
               </div>
+
+              <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs text-blue-300">
+                Preview
+              </span>
             </div>
-          ))}
+
+            <div className="mt-6 grid grid-cols-2 gap-4">
+
+              <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+                <p className="text-sm text-slate-400">
+                  Current monthly cost
+                </p>
+                <p className="mt-3 text-2xl font-bold">
+                  $2,400
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Illustrative example
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+                <p className="text-sm text-slate-400">
+                  Optimized monthly cost
+                </p>
+                <p className="mt-3 text-2xl font-bold text-emerald-400">
+                  $1,650
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Illustrative estimate
+                </p>
+              </div>
+
+            </div>
+
+            <div className="mt-5 rounded-xl border border-slate-800 bg-slate-950 p-5">
+
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-medium text-slate-300">
+                  Potential monthly savings
+                </p>
+                <span className="text-xl font-bold text-emerald-400">
+                  $750
+                </span>
+              </div>
+
+              <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-800">
+                <div className="h-full w-[31.25%] rounded-full bg-emerald-400" />
+              </div>
+
+              <p className="mt-3 text-xs text-slate-500">
+                Example values for design illustration only. Not actual
+                calculated results or customer savings.
+              </p>
+
+            </div>
+
+            <div className="mt-5 space-y-4">
+
+              <p className="text-sm font-semibold text-slate-300">
+                Optimization opportunities
+              </p>
+
+              {[
+                { label: "Model selection", value: "Lower-cost alternatives" },
+                { label: "Prompt caching", value: "Repeated input reduction" },
+                { label: "Batch processing", value: "Flexible request scheduling" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center justify-between gap-3 border-b border-slate-800 pb-3 text-sm"
+                >
+                  <span className="text-slate-400">{item.label}</span>
+                  <span className="text-right text-slate-200">
+                    {item.value}
+                  </span>
+                </div>
+              ))}
+
+            </div>
+          </div>
+
         </div>
       </section>
 
-      <section className="section how-section" id="how-it-works">
-        <div className="section-heading">
-          <span className="section-tag">THE PROCESS</span>
-          <h2>
-            Four steps to
-            <br />
-            <span className="gradient-text">smarter AI spending.</span>
-          </h2>
-          <p>
-            From understanding your workload to discovering ways to
-            optimize it. Everything starts with your usage.
+      {/* Providers */}
+      <section className="border-y border-slate-800 bg-slate-900/40 px-6 py-12">
+        <div className="mx-auto max-w-7xl text-center">
+
+          <p className="text-sm font-medium uppercase tracking-widest text-slate-500">
+            Designed for multiple LLM providers
           </p>
-        </div>
 
-        <div className="steps-grid">
-          {steps.map((step) => (
-            <article className="step-card" key={step.number}>
-              <span className="step-number">{step.number}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              <span className="step-arrow">↗</span>
-            </article>
-          ))}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            {providers.map((provider) => (
+              <div
+                key={provider}
+                className="rounded-xl border border-slate-800 bg-slate-950 px-5 py-3 text-sm font-medium text-slate-300"
+              >
+                {provider}
+              </div>
+            ))}
+          </div>
+
         </div>
       </section>
 
-      <section className="section features-section" id="features">
-        <div className="section-heading">
-          <span className="section-tag">OPTIMIZATION TOOLKIT</span>
-          <h2>
-            Make every token
-            <br />
-            <span className="gradient-text">work smarter.</span>
-          </h2>
-          <p>
-            More than a price comparison. Understand the different ways
-            your AI workload could become more cost-efficient.
+      {/* Features */}
+      <section id="features" className="px-6 py-24">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">
+              Features
+            </p>
+
+            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+              Optimize more than just model prices.
+            </h2>
+
+            <p className="mt-5 leading-7 text-slate-400">
+              LLM expenditure can be influenced by model selection,
+              prompt structure, request scheduling and routing.
+              Explore several optimization strategies in one place.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+            {features.map((feature) => (
+              <article
+                key={feature.number}
+                className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-blue-500/50"
+              >
+                <span className="text-sm font-bold text-blue-400">
+                  {feature.number}
+                </span>
+
+                <h3 className="mt-7 text-xl font-semibold">
+                  {feature.title}
+                </h3>
+
+                <p className="mt-4 text-sm leading-7 text-slate-400">
+                  {feature.description}
+                </p>
+              </article>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section
+        id="how-it-works"
+        className="border-y border-slate-800 bg-slate-900/40 px-6 py-24"
+      >
+        <div className="mx-auto max-w-7xl">
+
+          <div className="text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">
+              Simple process
+            </p>
+
+            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+              How it works
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-slate-400">
+              Start with your existing workload and explore
+              data-driven opportunities to improve cost efficiency.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+            {steps.map((step) => (
+              <article key={step.number} className="relative">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600/15 font-bold text-blue-400">
+                  {step.number}
+                </div>
+
+                <h3 className="mt-6 text-lg font-semibold">
+                  {step.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-slate-400">
+                  {step.description}
+                </p>
+              </article>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-6 py-24">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-950 to-slate-900 px-6 py-16 text-center sm:px-12">
+
+          <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">
+            Start optimizing
           </p>
-        </div>
 
-        <div className="features-grid">
-          {features.map((feature) => (
-            <article className="feature-card" key={feature.title}>
-              <span className="feature-icon">{feature.icon}</span>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+          <h2 className="mt-5 text-3xl font-bold sm:text-4xl">
+            Know where your AI budget goes.
+          </h2>
 
-      <section className="cta-section" id="get-started">
-        <div className="cta-glow" />
-        <span className="section-tag">READY TO TAKE CONTROL?</span>
-        <h2>
-          Your AI budget
-          <br />
-          deserves <span className="gradient-text">better.</span>
-        </h2>
-        <p>
-          Start with your workload. Discover where your money goes
-          and what you could save.
-        </p>
-        <a className="primary-button" href="#how-it-works">
-          Explore the optimizer <span>→</span>
-        </a>
-        <small>Free to use · No account required</small>
-      </section>
+          <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">
+            Describe your workloads and start exploring ways
+            to make your LLM usage more cost-efficient.
+          </p>
 
-      <section className="section faq-section" id="faq">
-        <div className="section-heading">
-          <span className="section-tag">GOT QUESTIONS?</span>
-          <h2>Frequently asked questions.</h2>
-        </div>
+          <Link
+            href="/optimizer"
+            className="mt-9 inline-flex rounded-xl bg-blue-600 px-8 py-4 font-semibold transition hover:bg-blue-500"
+          >
+            Analyze my workload →
+          </Link>
 
-        <div className="faq-list">
-          {faqs.map((faq) => (
-            <details className="faq-item" key={faq.question}>
-              <summary>
-                {faq.question}
-                <span>+</span>
-              </summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
         </div>
       </section>
 
-      <footer className="footer">
-        <a className="brand" href="#">
-          <span className="brand-mark">L</span>
-          <span>llm<span className="brand-light">optimizer</span></span>
-        </a>
-        <p>Make your AI spending smarter.</p>
-        <span>© 2026 LLM Cost Optimizer. Built with purpose.</span>
+      {/* FAQ */}
+      <section id="faq" className="border-t border-slate-800 px-6 py-24">
+        <div className="mx-auto max-w-4xl">
+
+          <div className="text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">
+              FAQ
+            </p>
+
+            <h2 className="mt-4 text-3xl font-bold">
+              Frequently asked questions
+            </h2>
+          </div>
+
+          <div className="mt-12 space-y-4">
+
+            {faqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group rounded-xl border border-slate-800 bg-slate-900/60 p-5"
+              >
+                <summary className="cursor-pointer list-none font-semibold text-slate-200">
+                  <span className="flex items-center justify-between gap-4">
+                    {faq.question}
+                    <span className="text-xl text-blue-400 transition group-open:rotate-45">
+                      +
+                    </span>
+                  </span>
+                </summary>
+
+                <p className="mt-4 text-sm leading-7 text-slate-400">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-800 px-6 py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row">
+
+          <div className="font-semibold text-slate-300">
+            LLM Cost Optimizer
+          </div>
+
+          <p>
+            Helping businesses understand and optimize LLM API costs.
+          </p>
+
+          <Link
+            href="/optimizer"
+            className="text-blue-400 hover:text-blue-300"
+          >
+            Get started →
+          </Link>
+
+        </div>
       </footer>
+
     </main>
   );
 }
